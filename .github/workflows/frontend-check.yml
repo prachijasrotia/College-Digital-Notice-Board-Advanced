@@ -1,0 +1,22 @@
+name: Frontend Check
+
+on:
+  push:
+    branches: [main, feature/home-dashboard]
+  pull_request:
+    branches: [main]
+
+jobs:
+  frontend-check:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Check frontend files
+        run: |
+          test -f frontend/index.html
+          test -f frontend/css/style.css
+          test -f frontend/js/home.js
+          echo "Frontend files exist successfully!"
