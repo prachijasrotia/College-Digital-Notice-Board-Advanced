@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KSIT | Digital Notice Board</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="navbar">
+    <div class="brand">
+        <div class="logo">K</div>
+        <div>
+            <h2>KSIT Digital</h2>
+            <small>College Notice Board</small>
+        </div>
+    </div>
+
+    <nav>
+        <a href="index.html" class="active">Home</a>
+        <a href="notices.html">Notices</a>
+        <a href="events.html">Events</a>
+        <a href="admin.html">Admin</a>
+        <a href="login.html" class="login-btn">Admin Login</a>
+    </nav>
+</header>
+
+<main>
+    <section class="hero">
+        <div class="hero-content">
+            <span class="tag">WELCOME TO KSIT</span>
+            <h1>Your Campus.<br><span>One Digital Notice Board.</span></h1>
+            <p>
+                Stay updated with the latest college announcements,
+                academic notices, events and important information.
+            </p>
+            <div class="hero-actions">
+                <a href="notices.html" class="primary-btn">Explore Notices →</a>
+                <a href="events.html" class="secondary-btn">View Events</a>
+            </div>
+        </div>
+        <div class="hero-art">
+            <div class="notice-icon">📢</div>
+            <h3>Stay Informed</h3>
+            <p>Everything important, all in one place.</p>
+            <div class="floating-note">📌 New Announcements</div>
+        </div>
+    </section>
+
+    <section class="stats">
+        <div class="stat-card">
+            <span>📢</span>
+            <h2 id="noticeCount">--</h2>
+            <p>Total Notices</p>
+        </div>
+        <div class="stat-card">
+            <span>🎉</span>
+            <h2 id="eventCount">--</h2>
+            <p>Upcoming Events</p>
+        </div>
+        <div class="stat-card">
+            <span>🎓</span>
+            <h2> CSE </h2>
+            <p>Department</p>
+        </div>
+        <div class="stat-card">
+            <span>⚡</span>
+            <h2>24/7</h2>
+            <p>Digital Access</p>
+        </div>
+    </section>
+
+    <section class="section">
+        <div class="section-heading">
+            <div>
+                <span class="tag">LATEST UPDATES</span>
+                <h2>Latest Notices</h2>
+                <p>Important announcements from your college.</p>
+            </div>
+            <a href="notices.html" class="view-link">View All Notices →</a>
+        </div>
+
+        <form id="searchForm" class="search-box">
+            <span>🔍</span>
+            <input id="noticeSearch" type="search"
+                   placeholder="Search notices by title or keyword...">
+            <button type="submit">Search</button>
+        </form>
+
+        <div id="latestNotices" class="card-grid">
+            <p class="loading">Loading latest notices...</p>
+        </div>
+    </section>
+
+    <section class="section events-section">
+        <div class="section-heading">
+            <div>
+                <span class="tag">WHAT'S HAPPENING</span>
+                <h2>Upcoming Events</h2>
+                <p>Discover activities and events happening on campus.</p>
+            </div>
+            <a href="events.html" class="view-link">View All Events →</a>
+        </div>
+
+        <div id="upcomingEvents" class="card-grid">
+            <p class="loading">Loading upcoming events...</p>
+        </div>
+    </section>
+
+    <section class="cta">
+        <h2>Never Miss an Important Update!</h2>
+        <p>Visit the digital notice board regularly to stay connected.</p>
+        <a href="notices.html" class="primary-btn">Explore Now →</a>
+    </section>
+</main>
+
+<footer>
+    <div>
+        <h3>KSIT Digital Notice Board</h3>
+        <p>Smart communication for a connected campus.</p>
+    </div>
+    <p>© <span id="currentYear"></span> KSIT | CSE Department</p>
+</footer>
+
+<script src="js/home.js"></script>
+</body>
+</html>
