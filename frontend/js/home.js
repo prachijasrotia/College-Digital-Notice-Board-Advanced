@@ -1,4 +1,11 @@
-const API_BASE = "http://localhost:5000/api";
+
+const SUPABASE_URL = "YOUR_SUPABASE_PROJECT_URL";
+const SUPABASE_KEY = "YOUR_SUPABASE_PUBLISHABLE_KEY";
+
+const db = window.supabase.createClient(
+    SUPABASE_URL,
+    SUPABASE_KEY
+);
 
 document.addEventListener("DOMContentLoaded", () => {
     document.getElementById("currentYear").textContent =
@@ -25,19 +32,18 @@ async function loadNotices() {
     const container = document.getElementById("latestNotices");
 
     try {
-        const response = await fetch(`${API_BASE}/notices`);
+        const { data: notices, error } = await db
+            .from("notices")
+            .select("*")
+            .order("created_at", { ascending: false });
 
-        if (!response.ok) throw new Error("Unable to load notices");
-
-        const result = await response.json();
-        const notices = Array.isArray(result)
-            ? result
-            : result.data || result.notices || [];
+        if (error) throw error;
 
         document.getElementById("noticeCount").textContent = notices.length;
 
         if (!notices.length) {
-            container.innerHTML = "<p class='loading'>No notices available yet.</p>";
+            container.innerHTML =
+                "<p class='loading'>No notices available yet.</p>";
             return;
         }
 
@@ -56,15 +62,18 @@ async function loadNotices() {
 
             const description = document.createElement("p");
             description.textContent =
-                notice.description || notice.content || "View details for more information.";
+                notice.description || notice.content ||
+                "View details for more information.";
 
             card.append(label, title, description);
             container.appendChild(card);
         });
+
     } catch (error) {
+        console.error("Notice loading error:", error);
         document.getElementById("noticeCount").textContent = "0";
         container.innerHTML =
-            "<p class='loading'>Notices will appear here when the backend is connected.</p>";
+            "<p class='loading'>Unable to load notices.</p>";
     }
 }
 
@@ -72,19 +81,18 @@ async function loadEvents() {
     const container = document.getElementById("upcomingEvents");
 
     try {
-        const response = await fetch(`${API_BASE}/events`);
+        const { data: events, error } = await db
+            .from("events")
+            .select("*")
+            .order("created_at", { ascending: false });
 
-        if (!response.ok) throw new Error("Unable to load events");
-
-        const result = await response.json();
-        const events = Array.isArray(result)
-            ? result
-            : result.data || result.events || [];
+        if (error) throw error;
 
         document.getElementById("eventCount").textContent = events.length;
 
         if (!events.length) {
-            container.innerHTML = "<p class='loading'>No upcoming events available.</p>";
+            container.innerHTML =
+                "<p class='loading'>No upcoming events available.</p>";
             return;
         }
 
@@ -108,9 +116,11 @@ async function loadEvents() {
             card.append(label, title, description);
             container.appendChild(card);
         });
+
     } catch (error) {
+        console.error("Event loading error:", error);
         document.getElementById("eventCount").textContent = "0";
         container.innerHTML =
-            "<p class='loading'>Events will appear here when the backend is connected.</p>";
+            "<p class='loading'>Unable to load events.</p>";
     }
 }
