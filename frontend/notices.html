@@ -1,0 +1,126 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>College Notices | KSIT</title>
+    <link rel="stylesheet" href="css/notices.css">
+</head>
+<body>
+
+<header class="topbar">
+    <div class="brand">
+        <div class="logo">KSIT</div>
+        <div>
+            <h2>Digital Notice Board</h2>
+            <p>K.S. Institute of Technology, Bengaluru</p>
+        </div>
+    </div>
+    <a href="index.html" class="home-link">Home</a>
+</header>
+
+<main class="container">
+
+    <section class="page-heading">
+        <div>
+            <span class="eyebrow">STUDENT INFORMATION PORTAL</span>
+            <h1>College Notices</h1>
+            <p>Stay updated with the latest college announcements.</p>
+        </div>
+        <button class="primary-btn" id="addNoticeBtn">+ Add Notice</button>
+    </section>
+
+    <section class="stats">
+        <div class="stat-card"><span>Total Notices</span><strong id="totalCount">0</strong></div>
+        <div class="stat-card"><span>Academic</span><strong id="academicCount">0</strong></div>
+        <div class="stat-card"><span>Examinations</span><strong id="examCount">0</strong></div>
+        <div class="stat-card"><span>Events</span><strong id="eventCount">0</strong></div>
+    </section>
+
+    <section class="filters">
+        <input type="text" id="searchInput" placeholder="Search notices...">
+
+        <select id="categoryFilter">
+            <option value="All">All Categories</option>
+            <option value="Academic">Academic</option>
+            <option value="Examination">Examination</option>
+            <option value="Events">Events</option>
+            <option value="General">General</option>
+        </select>
+
+        <select id="sortFilter">
+            <option value="latest">Latest First</option>
+            <option value="oldest">Oldest First</option>
+        </select>
+    </section>
+
+    <section>
+        <div class="section-title">
+            <h2>Latest Announcements</h2>
+            <span id="resultCount">0 notices</span>
+        </div>
+
+        <div class="notice-grid" id="noticeList"></div>
+        <p class="empty-message" id="emptyMessage" hidden>No notices found.</p>
+    </section>
+
+</main>
+
+<!-- Add/Edit Notice Modal -->
+<div class="modal" id="noticeModal" hidden>
+    <div class="modal-content">
+        <div class="modal-heading">
+            <h2 id="modalTitle">Add New Notice</h2>
+            <button class="close-btn" id="closeModalBtn">&times;</button>
+        </div>
+
+        <form id="noticeForm">
+            <input type="hidden" id="noticeId">
+
+            <label for="noticeTitle">Notice Title</label>
+            <input type="text" id="noticeTitle" required>
+
+            <label for="noticeCategory">Category</label>
+            <select id="noticeCategory" required>
+                <option value="Academic">Academic</option>
+                <option value="Examination">Examination</option>
+                <option value="Events">Events</option>
+                <option value="General">General</option>
+            </select>
+
+            <label for="noticeDate">Notice Date</label>
+            <input type="date" id="noticeDate" required>
+
+            <label for="noticeDescription">Description</label>
+            <textarea id="noticeDescription" rows="5" required></textarea>
+
+            <label for="noticeAttachment">PDF / Attachment URL</label>
+            <input type="url" id="noticeAttachment" placeholder="https://example.com/file.pdf">
+
+            <div class="form-actions">
+                <button type="button" class="secondary-btn" id="cancelBtn">Cancel</button>
+                <button type="submit" class="primary-btn">Save Notice</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- Notice Details Modal -->
+<div class="modal" id="detailsModal" hidden>
+    <div class="modal-content">
+        <div class="modal-heading">
+            <h2>Notice Details</h2>
+            <button class="close-btn" id="closeDetailsBtn">&times;</button>
+        </div>
+        <div id="noticeDetails"></div>
+    </div>
+</div>
+
+<footer>
+    © 2026 KSIT Digital Notice Board
+</footer>
+
+<script src="js/notices.js"></script>
+</body>
+</html>
